@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- firebase SDK -->
+     <!--FireBase SDK-->
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body>
+    <div class="2xl:conatainer mx-auto">
+        <div class="w-[80%] mx-auto flex justify-center items-center h-screen">
+            <div class="flex flex-col gap-3 items-center border shadow-lg p-5 rounded-lg">
+                <h1 class="font-bold text-2xl">Login</h1>
+                <hr class="h-[0.1rem] w-full bg-black">
+                <form class="flex flex-col gap-5" id="form">
+                    <div class="flex flex-col gap-2">
+                           <label for="email">Email:</label>
+                           <input type="text" name="email" id="email" class="py-2 pr-16 pl-3 rounded-lg outline-none border border-black" placeholder="Enter Your Email" >  
+                           <!-- pr = padding height -->
+                            <p id="emailerror" class="text-sm text-red-600"></p>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                         <label for="password">Password:</label>
+                         <input type="text" name="pass" id="pass"  class="py-2 pr-16 pl-3 rounded-lg outline-none border border-black" placeholder="Enter Your Password" >
+                         <p id="passerror" class="text-sm text-red-600"></p>
+                    </div>
+                    <div>
+                        <button class="py-2 w-full bg-green-600 text-black rounded-lg hover:bg-white  hover:border hover:border-green-600 border border-green-600 hover:text-green-600" id="submit">Submit</button>
+                    </div>
+ 
+                </form>
+            </div>
+            
+        </div>
+    </div>
+    <script>
+        var form = document.getElementById("form");
+        var email = document.getElementById("email");
+        var pass = document.getElementById("pass");
+        var emailerror = document.getElementById("emailerror");
+        var passerror = document.getElementById("passerror");
+        
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const vald = advancedvalidation(email.value , pass.value);
+
+          if (valid) {
+            savedata(email.value , pass.value);
+            console.log("Data send to the DB")
+          }
+          savedata(email.value , pass.value);
+        });
+
+        const savedata = (email , pass)=>{
+               const firebaseConfig = {
+                   apiKey: "AIzaSyD09o2gKJXZFODWWHdbc7s11UUi2R86TBA",
+                   authDomain: "mernexampledb.firebaseapp.com",
+                   databaseURL: "https://mernexampledb-default-rtdb.asia-southeast1.firebasedatabase.app",
+                   projectId: "mernexampledb",
+                   storageBucket: "mernexampledb.firebasestorage.app",
+                   messagingSenderId: "92774308303",
+                   appId: "1:92774308303:web:21867a9aa2b7cfbbea9aba"
+        };
+        
+                 firebase.initializeApp(firebaseConfig);
+
+                 const db = firebase.database().ref("ReqForm");
+                db.push({
+                  email: email,
+                  password: pass,
+        });
+        
+        }
+
+        const advancedvalidation = (email , pass) =>{
+            const emailRegex = /^\S+@\S+\.\S+$/;
+            const passRegex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/;
+
+            var isvalid = true;
+
+            if (email.match(emailRegex)) {
+                console.log("valid");
+                emailerror.textContent ="";
+            }else{
+                console.log("invalid");
+                emailerror.textContent = "invalid email format"
+                isvalid = false;
+            }
+
+            if(pass.match(passRegex)){
+                console.log(" pass valid");
+                passerror.textContent = "";
+            }else{
+                console.log("invalid");
+                passerror.textContent = "invalid pass fromat"
+                isvalid = false;
+            }
+
+            return isvalid;
+        };
+
+
+        email.addEventListener("input" , (e) => {
+          const emailRegex = /^\S+@\S+\.\S+$/;
+
+          if(e.target.value == ""){
+            emailerror.textContent = "Required"
+          }else if(!e.target.value.match(emailRegex)){
+            emailerror.textContent = "email is not in a format";
+          }else{
+            emailerror.textContent = "";
+          }
+        })
+
+        pass.addEventListener("input" , (e) => {
+            const CharRegex = / (?=.*?[#?!@$%^&*-])/;
+            const passRegex = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/;
+            
+            if(e.target.value == ""){
+                passerror.textContent = "Required"
+            }else if(!e.target.value.match(CharRegex)){
+                passerror.textContent = "Atleast one spl charater";
+            }else if(!e.target.value.match(passRegex)){
+                passerror.textContent = "Pass must in the format coding@123";
+            }else{
+                passerror.textContent = "";
+            }
+        }) 
+
+
+
+
+
+     
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bulb and Cat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black h-screen flex flex-col items-center justify-center">
+
+    <!-- Bulb -->
+    <div id="bulb"
+        class="w-28 h-28 rounded-full bg-gray-600 border-4 border-gray-400 transition-all duration-500">
+    </div>
+
+    <div class="w-2 h-16 bg-gray-400"></div>
+
+    <!-- Cat -->
+    <div id="cat"
+        class="mt-8 text-white text-8xl transition-all duration-500">
+        🐱
+    </div>
+
+    <!-- Eyes -->
+    <div id="eyes" class="hidden mt-8 text-5xl">
+        👀
+    </div>
+
+    <!-- Buttons -->
+    <div class="mt-10 space-x-4">
+        <button onclick="turnOn()"
+            class="bg-green-600 text-white px-6 py-2 rounded-lg">
+            ON
+        </button>
+
+        <button onclick="turnOff()"
+            class="bg-red-600 text-white px-6 py-2 rounded-lg">
+            OFF
+        </button>
+    </div>
+
+    <script>
+        function turnOn() {
+            document.getElementById("bulb").className =
+                "w-28 h-28 rounded-full bg-yellow-300 border-4 border-yellow-100 shadow-[0_0_60px_20px_yellow] transition-all duration-500";
+
+            document.getElementById("cat").classList.remove("hidden");
+            document.getElementById("eyes").classList.add("hidden");
+        }
+
+        function turnOff() {
+            document.getElementById("bulb").className =
+                "w-28 h-28 rounded-full bg-gray-600 border-4 border-gray-400 transition-all duration-500";
+
+            document.getElementById("cat").classList.add("hidden");
+            document.getElementById("eyes").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+</html>

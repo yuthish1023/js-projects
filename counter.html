@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="flex justify-center items-center h-screen">
+
+    <div class="flex flex-col items-center gap-5">
+        <h1 class="text-[48px] font-bold">Counter</h1>
+        <p class="text-[48px] font-bold" id="count">0</p>
+
+        <div class=" flex gap-3 items-center">
+            <button class="py-2 px-3 rounded-lg border border-black" id="desbtn">DECREASE</button>
+            <button class="py-2 px-3 rounded-lg border border-black" id="resbtn">RESET</button>
+            <button class="py-2 px-3 rounded-lg border border-black" id="incbtn">INCREASE</button>
+
+        </div>
+    </div>
+  </div>
+    <script>
+        var ctn = document.getElementById("count");
+        var desbtn = document.getElementById("desbtn");
+        var resbtn = document.getElementById("resbtn");
+        var incbtn = document.getElementById("incbtn");
+
+        // var n = parseInt(count.textContent);  //used to change the any type of data into a number
+        // console.log(typeof n);
+
+        function updatecolor() {
+            var value = parseInt(count.textContent);
+
+            if(value < 0){
+                count.style.color ="red";
+            } else if(value > 0){
+                count.style.color ="green";
+            } else {
+                count.style.color ="black";
+            }
+        }
+        
+
+        incbtn.addEventListener("click" , ()=>{
+            count.textContent =parseInt(count.textContent) + 1;
+            // count.style.color = "green";
+            updatecolor();
+            console.dir(count);
+        })
+
+        resbtn.addEventListener("click" , ()=>{
+            count.textContent = 0 ;
+            // count.style.color = "black";
+             updatecolor();
+        })
+
+        desbtn.addEventListener("click" , ()=>{
+            count.textContent =parseInt(count.textContent) - 1;
+            // count.style.color = "red";
+             updatecolor();
+        })
+
+    </script>
+</body>
+</html>
